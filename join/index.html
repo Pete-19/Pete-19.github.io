@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Join Match — Quadstrike</title>
+  <meta name="description" content="Tap to join a live 2–4 player Quadstrike neon arcade pong room." />
+  <style>
+    :root {
+      --bg: #050814;
+      --surface: #0c1226;
+      --border: #1f2b4d;
+      --cyan: #00e5ff;
+      --lime: #76ff03;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #102046 0%, var(--bg) 58%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 22px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(0, 229, 255, 0.08);
+    }
+    .brand {
+      font-size: 0.85rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .code-box {
+      background: rgba(5, 8, 20, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .code-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    .code-value {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      color: var(--cyan);
+      font-variant-numeric: tabular-nums;
+    }
+    .lan-hint {
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 0.75rem;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--lime), var(--cyan));
+      color: #04101f;
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-play {
+      background: rgba(0, 229, 255, 0.10);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--cyan);
+      margin-top: 0.25rem;
+    }
+    .status {
+      font-size: 0.82rem;
+      color: var(--lime);
+      min-height: 1.2rem;
+      margin-top: 0.25rem;
+    }
+    .footer {
+      margin-top: 1.25rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">QUADSTRIKE</div>
+    <h1>Join Live Match</h1>
+    <p class="subtitle">Defend your edge in a 2–4 player neon arcade pong match.</p>
+
+    <div class="code-box">
+      <div class="code-label">Room Code</div>
+      <div class="code-value" id="roomCode">------</div>
+      <div class="lan-hint" id="lanHint" hidden></div>
+    </div>
+
+    <a class="btn btn-primary" id="openBtn" href="quadstrike://join">Open in Quadstrike</a>
+    <button class="btn btn-secondary" id="copyBtn" type="button">Copy Room Code</button>
+    <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.quadstrike.game">Get Quadstrike on Google Play</a>
+
+    <div class="status" id="status"></div>
+
+    <div class="footer">
+      <a href="/quadstrike-privacy.html">Privacy Policy</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var rawCode = (params.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+      var lan = (params.get("lan") || params.get("addr") || "").trim();
+
+      var formatted = rawCode.length === 6
+        ? rawCode.slice(0, 3) + "-" + rawCode.slice(3)
+        : (rawCode || "OPEN APP");
+
+      var codeEl = document.getElementById("roomCode");
+      var lanEl = document.getElementById("lanHint");
+      var openBtn = document.getElementById("openBtn");
+      var copyBtn = document.getElementById("copyBtn");
+      var statusEl = document.getElementById("status");
+
+      codeEl.textContent = formatted;
+      if (lan) {
+        lanEl.textContent = "Same Wi-Fi hint: " + lan;
+        lanEl.hidden = false;
+      }
+
+      var query = [];
+      if (rawCode) query.push("code=" + encodeURIComponent(rawCode));
+      if (lan) query.push("lan=" + encodeURIComponent(lan));
+      var deepLink = "quadstrike://join" + (query.length ? "?" + query.join("&") : "");
+      openBtn.href = deepLink;
+
+      copyBtn.addEventListener("click", function () {
+        if (!rawCode) {
+          statusEl.textContent = "No room code in this link.";
+          return;
+        }
+        var text = formatted;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            statusEl.textContent = "Copied " + text + "!";
+          }, function () {
+            statusEl.textContent = "Copy manually: " + text;
+          });
+        } else {
+          statusEl.textContent = "Copy manually: " + text;
+        }
+      });
+
+      if (rawCode && /Android/i.test(navigator.userAgent)) {
+        var iframe = document.createElement("iframe");
+        iframe.style.display = "none";
+        iframe.src = deepLink;
+        document.body.appendChild(iframe);
+      }
+    })();
+  </script>
+</body>
+</html>

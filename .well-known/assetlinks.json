@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.quadstrike.game",
+      "sha256_cert_fingerprints": [
+        "09:79:28:AB:70:B7:D0:33:E2:79:BE:6C:80:A3:CA:CC:10:0D:BC:50:56:1F:22:DD:3B:AE:BC:E4:62:0D:27:E5"
+      ]
+    }
+  }
+]
