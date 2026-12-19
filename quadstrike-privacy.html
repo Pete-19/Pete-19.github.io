@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Quadstrike</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #070b16; color: #e2e8f0; max-width: 720px; margin: 3rem auto; padding: 0 1.5rem 4rem; line-height: 1.65; }
+    h1, h2, h3 { color: #f8fafc; }
+    h1 { margin-bottom: 0.25rem; }
+    h2 { margin-top: 2rem; border-bottom: 1px solid #1e293b; padding-bottom: 0.35rem; }
+    a { color: #38bdf8; }
+    code { background: #111827; padding: 0.15rem 0.35rem; border-radius: 4px; font-size: 0.92em; color: #7dd3fc; }
+    .meta { color: #94a3b8; font-size: 0.95rem; margin-bottom: 1.5rem; }
+    ul { padding-left: 1.35rem; }
+    li { margin-bottom: 0.45rem; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy — Quadstrike</h1>
+  <p class="meta">
+    <strong>Effective Date:</strong> December 18, 2026 &middot;
+    <strong>Application ID:</strong> <code>com.quadstrike.game</code> &middot;
+    <strong>Developer:</strong> Pete19
+  </p>
+
+  <p>Quadstrike is an arcade 2–4 player neon pong game for Android. We do not require accounts, do not operate a developer backend database for personal data, and do not include third-party behavioral analytics beyond what Google AdMob uses to display a single banner ad on the Home screen.</p>
+
+  <h2>1. Summary</h2>
+  <ul>
+    <li>No user accounts or sign-in</li>
+    <li>No in-app purchases</li>
+    <li>One Home screen banner ad powered by Google AdMob (no ads during gameplay)</li>
+    <li>Consent management via Google's User Messaging Platform (UMP) where required by law (EEA/UK and regulated US states)</li>
+    <li>No developer-operated backend database storing your personal data</li>
+    <li>Network traffic (ads and online multiplayer) is encrypted in transit (<code>https://</code>, <code>wss://</code>, WebRTC DTLS-SRTP)</li>
+  </ul>
+
+  <h2>2. Advertising (Google AdMob &amp; UMP)</h2>
+  <p>Quadstrike uses <strong>Google Mobile Ads (AdMob)</strong> (<code>com.google.android.gms:play-services-ads</code>) to display a single banner ad at the bottom of the Home screen, and Google's <strong>User Messaging Platform (UMP)</strong> (<code>com.google.android.ump:user-messaging-platform</code>) to request and store privacy consent where legally required.</p>
+  <p>To serve, measure, and prevent fraud on ads, Google AdMob and its partners may collect or process:</p>
+  <ul>
+    <li><strong>Device or other IDs</strong>, including the Android Advertising ID (<code>com.google.android.gms.permission.AD_ID</code>)</li>
+    <li><strong>Approximate location</strong> (derived from your IP address)</li>
+    <li><strong>App interactions and diagnostics</strong> (ad impressions, clicks, performance, and crash/error diagnostics)</li>
+  </ul>
+  <p>This processing is governed by <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</p>
+
+  <h3>Managing Ad Privacy &amp; Consent</h3>
+  <ul>
+    <li>Where required by law (such as the EEA, UK, or regulated US states), you can update or withdraw your consent at any time inside Quadstrike via <strong>Pilot Profile &rarr; Ad Privacy</strong>.</li>
+    <li>You can also reset or delete your Android Advertising ID at any time in <strong>Android Settings &rarr; Google &rarr; Ads</strong> (or <strong>Settings &rarr; Privacy &rarr; Ads</strong>).</li>
+  </ul>
+
+  <h2>3. Information Stored Locally on Your Device</h2>
+  <p>Quadstrike stores the following data locally on your device using Android <code>SharedPreferences</code>:</p>
+  <ul>
+    <li><strong>Game preferences &amp; profile (<code>quadstrike_prefs</code>):</strong> Player callsign (defaults to device model name and editable by you), audio/music choices, control mode and sensitivity, match options, selected cosmetics, campaign progress/stars, career statistics, daily challenge streak, and a short list of up to 12 recent multiplayer peer IDs/names for quick reconnects.</li>
+    <li><strong>Per-device multiplayer ID (<code>quadstrike_device</code>):</strong> A randomly generated 12-character peer identifier used solely to route peer-to-peer multiplayer lobbies and matches. This file is <strong>excluded from Android cloud backup and device transfer</strong>.</li>
+  </ul>
+  <p>If you enable Android Auto Backup on your device, <code>quadstrike_prefs</code> may be backed up by Android to your personal Google account according to your device settings.</p>
+
+  <h2>4. Data Transmitted During Multiplayer</h2>
+  <p>Solo play, Campaign, Daily Challenge, and the Training Academy do not send gameplay data over the network.</p>
+  <p>When you choose to host or join a multiplayer match:</p>
+  <ul>
+    <li><strong>Same-Wi-Fi LAN discovery &amp; play:</strong> Uses local network multicast/broadcast (Android NSD and UDP beacons) and direct TCP connections between devices on your local network. This traffic stays within your local network.</li>
+    <li><strong>Online Room Code / WebRTC multiplayer:</strong> Sends your player callsign, random peer ID, 6-character room code, optional LAN IP hint, connection signaling metadata (SDP/ICE), preset emotes, and real-time gameplay state over TLS-encrypted WebSockets (<code>wss://</code>) and encrypted WebRTC DataChannels (DTLS/SRTP).</li>
+  </ul>
+  <h3>Third-Party Relay &amp; Signaling Infrastructure</h3>
+  <p>Online multiplayer relies on public third-party infrastructure solely to route sessions in real time:</p>
+  <ul>
+    <li><strong>MQTT WebSocket Signaling &amp; Fallback Relay:</strong> <code>broker.emqx.io</code> and <code>test.mosquitto.org</code> (TLS <code>wss://</code>)</li>
+    <li><strong>WebRTC STUN / TURN NAT Traversal:</strong> <code>stun.l.google.com</code> and <code>openrelay.metered.ca</code></li>
+  </ul>
+  <p>These services transiently process your device's IP address and session signaling payloads solely to establish or relay the connection. Quadstrike's developer does not receive, log, sell, or store this data.</p>
+
+  <h3>Permissions Used</h3>
+  <ul>
+    <li><code>INTERNET</code> — Home screen AdMob banner, online Room Code signaling, WebRTC P2P, and relay connections.</li>
+    <li><code>ACCESS_NETWORK_STATE</code> / <code>ACCESS_WIFI_STATE</code> — Network availability and local IP detection for LAN hosting/QR codes.</li>
+    <li><code>CHANGE_WIFI_MULTICAST_STATE</code> — Local Wi-Fi room discovery via NSD/UDP multicast.</li>
+    <li><code>com.google.android.gms.permission.AD_ID</code> — Used by Google Mobile Ads SDK for ad serving, measurement, and fraud prevention.</li>
+  </ul>
+  <p>Quadstrike does <strong>not</strong> request camera, microphone, precise location, contacts, storage, or notification permissions.</p>
+
+  <h2>5. Data Sharing &amp; Selling</h2>
+  <p>Quadstrike's developer does not sell or rent personal data. Information leaves your device only for (a) Google AdMob banner advertising as described in Section 2, and (b) multiplayer features when you actively host or join a match as described in Section 4.</p>
+
+  <h2>6. Data Retention &amp; Deletion</h2>
+  <p>All Quadstrike profile, settings, and career data lives on your device. You can delete it at any time by clearing storage in <strong>Android Settings &rarr; Apps &rarr; Quadstrike &rarr; Storage &amp; cache &rarr; Clear storage</strong>, or by uninstalling Quadstrike. You can also reset or delete your Advertising ID in Android Settings.</p>
+
+  <h2>7. Children's Privacy</h2>
+  <p>Quadstrike is intended for a general audience aged 13 and older and does not knowingly collect personal information from children under 13. The game has no accounts, no in-app purchases, and no free-text chat (multiplayer uses preset arcade emotes only).</p>
+
+  <h2>8. Changes to This Privacy Policy</h2>
+  <p>If Quadstrike adds features that change how data is handled, this policy and its effective date will be updated at this URL before or alongside the app update.</p>
+
+  <h2>9. Contact</h2>
+  <p>For privacy questions or support requests, email <a href="mailto:x.mobiusone.x@gmail.com">x.mobiusone.x@gmail.com</a>.</p>
+  <p><a href="/">&larr; Back to Pete19 Apps</a></p>
+</body>
+</html>
